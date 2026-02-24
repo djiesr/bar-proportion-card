@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bar Proportion Card - Demo</title>
+  <style>
+    :root {
+      --ha-card-background: #1c1c1c;
+      --card-background-color: #1c1c1c;
+      --ha-card-border-radius: 12px;
+      --primary-text-color: #e1e1e1;
+      --secondary-background-color: #333;
+      --primary-color: #03a9f4;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .container {
+      max-width: 500px;
+      width: 100%;
+    }
+    h2 { color: #e1e1e1; text-align: center; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Bar Proportion Card - Demo</h2>
+    <bar-proportion-card id="card"></bar-proportion-card>
+  </div>
+  <script src="bar-proportion-card.js"></script>
+  <script>
+    const card = document.getElementById('card');
+    card.setConfig({
+      title: 'Phases de sommeil',
+      display_mode: 'percentage',
+      decimals: 1,
+      entities: [
+        { entity: 'sensor.deep_sleep', name: 'Sommeil profond', color: '#1a4bff' },
+        { entity: 'sensor.light_sleep', name: 'Sommeil léger', color: '#63a4ff' },
+        { entity: 'sensor.rem_sleep', name: 'Sommeil REM', color: '#3978ff' },
+        { entity: 'sensor.awake', name: 'Éveil', color: '#ff0000' }
+      ]
+    });
+    card.hass = {
+      states: {
+        'sensor.deep_sleep': { state: '120', attributes: { friendly_name: 'Deep Sleep' } },
+        'sensor.light_sleep': { state: '200', attributes: { friendly_name: 'Light Sleep' } },
+        'sensor.rem_sleep': { state: '90', attributes: { friendly_name: 'REM Sleep' } },
+        'sensor.awake': { state: '30', attributes: { friendly_name: 'Awake' } }
+      }
+    };
+  </script>
+</body>
+</html>
